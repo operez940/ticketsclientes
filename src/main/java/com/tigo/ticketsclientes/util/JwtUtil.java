@@ -37,4 +37,14 @@ public class JwtUtil {
         final String user = extractUsername(token);
         return (user.equals(username) && !isTokenExpired(token));
     }
+
+    public String generateToken(String username, String rol) {
+        return Jwts.builder()
+                .setSubject(username)
+                .claim("rol", rol)
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 10)) // 10 horas
+                .signWith(io.jsonwebtoken.SignatureAlgorithm.HS256, secretKey)
+                .compact();
+    }
 }
